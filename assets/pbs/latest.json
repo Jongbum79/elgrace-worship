@@ -1,85 +1,200 @@
-{
-  "date": "2026-12-13",
-  "passage": "요한이서 1장",
-  "verse_count": 13,
-  "verses": [
-    {
-      "v": 1,
-      "krv": "장로인 나는 하나님께서 선택하신 부인과 부인의 자녀들에게 편지합니다. 나는 여러분을 참으로 사랑하며 나뿐만 아니라 진리를 아는 모든 사람들도 여러분을 사랑합니다.",
-      "easy": "장로인 나는 하나님께서 선택하신 부인과 부인의 자녀들에게 편지합니다. 나는 여러분을 참으로 사랑하며 나뿐만 아니라 진리를 아는 모든 사람들도 여러분을 사랑합니다.",
-      "niv": "The elder, To the lady chosen by God and to her children, whom I love in the truth—and not I only, but also all who know the truth—"
-    },
-    {
-      "v": 2,
-      "krv": "이것은 우리 안에 있고 영원히 우리와 함께할 진리 때문입니다.",
-      "easy": "이것은 우리 안에 있고 영원히 우리와 함께할 진리 때문입니다.",
-      "niv": "because of the truth, which lives in us and will be with us forever:"
-    },
-    {
-      "v": 3,
-      "krv": "이렇게 진리와 사랑 안에 사는 우리에게 하나님 아버지와 예수 그리스도께서 은혜와 자비와 평안을 내려 주시기를 기도합니다.",
-      "easy": "이렇게 진리와 사랑 안에 사는 우리에게 하나님 아버지와 예수 그리스도께서 은혜와 자비와 평안을 내려 주시기를 기도합니다.",
-      "niv": "Grace, mercy and peace from God the Father and from Jesus Christ, the Father’s Son, will be with us in truth and love."
-    },
-    {
-      "v": 4,
-      "krv": "여러분의 자녀 가운데 우리가 받은 하나님의 계명대로 진리 안에서 사는 사람들이 있다는 소식을 들으니 매우 기쁩니다.",
-      "easy": "여러분의 자녀 가운데 우리가 받은 하나님의 계명대로 진리 안에서 사는 사람들이 있다는 소식을 들으니 매우 기쁩니다.",
-      "niv": "It has given me great joy to find some of your children walking in the truth, just as the Father commanded us."
-    },
-    {
-      "v": 5,
-      "krv": "부인이여, 서로 사랑하십시오. 내가 써 보내는 이 계명은 새로운 것이 아니라 우리가 처음부터 받은 것입니다.",
-      "easy": "부인이여, 서로 사랑하십시오. 내가 써 보내는 이 계명은 새로운 것이 아니라 우리가 처음부터 받은 것입니다.",
-      "niv": "And now, dear lady, I am not writing you a new command but one we have had from the beginning. I ask that we love one another."
-    },
-    {
-      "v": 6,
-      "krv": "하나님 아버지의 계명을 따라 사는 것이 곧 사랑이며 계명은 여러분이 처음부터 들은 대로 서로 사랑하는 것입니다.",
-      "easy": "하나님 아버지의 계명을 따라 사는 것이 곧 사랑이며 계명은 여러분이 처음부터 들은 대로 서로 사랑하는 것입니다.",
-      "niv": "And this is love: that we walk in obedience to his commands. As you have heard from the beginning, his command is that you walk in love."
-    },
-    {
-      "v": 7,
-      "krv": "유혹하는 사람들이 나타났습니다. 그들은 예수 그리스도가 인간으로 오신 것을 인정하지 않는 자들입니다. 이런 사람들이 바로 유혹하는 자들이며 그리스도의 원수입니다.",
-      "easy": "유혹하는 사람들이 나타났습니다. 그들은 예수 그리스도가 인간으로 오신 것을 인정하지 않는 자들입니다. 이런 사람들이 바로 유혹하는 자들이며 그리스도의 원수입니다.",
-      "niv": "I say this because many deceivers, who do not acknowledge Jesus Christ as coming in the flesh, have gone out into the world. Any such person is the deceiver and the antichrist."
-    },
-    {
-      "v": 8,
-      "krv": "여러분은 자신을 살펴 우리가 이루어 놓은 것을 잃지 말고 넘치는 하늘의 상을 받도록 하십시오.",
-      "easy": "여러분은 자신을 살펴 우리가 이루어 놓은 것을 잃지 말고 넘치는 하늘의 상을 받도록 하십시오.",
-      "niv": "Watch out that you do not lose what we have worked for, but that you may be rewarded fully."
-    },
-    {
-      "v": 9,
-      "krv": "지나치게 앞질러서 그리스도의 가르침을 따르지 않고 외면하는 사람은 누구든지 하나님을 모시지 못합니다. 그러나 그리스도의 가르침을 따라 사는 사람은 하나님 아버지와 아들을 함께 모시게 됩니다.",
-      "easy": "지나치게 앞질러서 그리스도의 가르침을 따르지 않고 외면하는 사람은 누구든지 하나님을 모시지 못합니다. 그러나 그리스도의 가르침을 따라 사는 사람은 하나님 아버지와 아들을 함께 모시게 됩니다.",
-      "niv": "Anyone who runs ahead and does not continue in the teaching of Christ does not have God; whoever continues in the teaching has both the Father and the Son."
-    },
-    {
-      "v": 10,
-      "krv": "만일 누가 그리스도의 가르침이 아닌 다른 것을 전하려고 여러분을 찾아오거든 그를 집에 맞아들이지도 말고 인사도 하지 마십시오.",
-      "easy": "만일 누가 그리스도의 가르침이 아닌 다른 것을 전하려고 여러분을 찾아오거든 그를 집에 맞아들이지도 말고 인사도 하지 마십시오.",
-      "niv": "If anyone comes to you and does not bring this teaching, do not take them into your house or welcome them."
-    },
-    {
-      "v": 11,
-      "krv": "그런 사람에게 인사를 하면 그의 악한 행동에 참여하는 것이 됩니다.",
-      "easy": "그런 사람에게 인사를 하면 그의 악한 행동에 참여하는 것이 됩니다.",
-      "niv": "Anyone who welcomes them shares in their wicked work."
-    },
-    {
-      "v": 12,
-      "krv": "내가 여러분에게 할 말이 많지만 그것을 편지에 다 쓰고 싶지는 않습니다. 오히려 여러분을 직접 만나 서로 이야기하며 기쁨을 나누었으면 합니다.",
-      "easy": "내가 여러분에게 할 말이 많지만 그것을 편지에 다 쓰고 싶지는 않습니다. 오히려 여러분을 직접 만나 서로 이야기하며 기쁨을 나누었으면 합니다.",
-      "niv": "I have much to write to you, but I do not want to use paper and ink. Instead, I hope to visit you and talk with you face to face, so that our joy may be complete."
-    },
-    {
-      "v": 13,
-      "krv": "하나님이 선택하신 부인 자매의 자녀들이 부인에게 문안합니다.",
-      "easy": "하나님이 선택하신 부인 자매의 자녀들이 부인에게 문안합니다.",
-      "niv": "The children of your sister, who is chosen by God, send their greetings."
-    }
-  ]
-}
+[
+  {
+    "v": 1,
+    "krv": "야곱이 그 아들들을 불러 이르되 너희는 모이라 너희가 후일에 당할 일을 내가 너희에게 이르리라",
+    "easy": "야곱이 자기 아들들을 불러 말했습니다. “이리로 오너라. 너희에게 앞으로 무슨 일이 일어날지 말해 주마.”",
+    "niv": "Then Jacob called for his sons and said: “Gather around so I can tell you what will happen to you in days to come."
+  },
+  {
+    "v": 2,
+    "krv": "너희는 모여 들으라 야곱의 아들들아 너희 아버지 이스라엘에게 들을지어다",
+    "easy": "“야곱의 아들들아 와서 들어라. 너희 아버지 이스라엘의 말에 귀를 기울여라.”",
+    "niv": "“Assemble and listen, sons of Jacob; listen to your father Israel."
+  },
+  {
+    "v": 3,
+    "krv": "르우벤아 너는 내 장자요 내 능력이요 내 기력의 시작이라 위풍이 월등하고 권능이 탁월하다마는",
+    "easy": "“르우벤아 너는 내 맏아들이다. 너는 나의 힘이고,내 능력의 첫 열매이다. 너는 가장 높고 가장 힘이 세다.",
+    "niv": "Reuben, you are my firstborn, my might, the first sign of my strength, excelling in honour, excelling in power."
+  },
+  {
+    "v": 4,
+    "krv": "물의 끓음 같았은즉 너는 탁월하지 못하리니 네가 아버지의 침상에 올라 더럽혔음이로다 그가 내 침상에 올랐었도다",
+    "easy": "하지만 너는 물처럼 제멋대로라. 앞으로 으뜸이 되지 못할 것이다. 네가 네 아버지의 침대에 올라가,그 침대를 더럽혔기 때문이다.”",
+    "niv": "Turbulent as the waters, you will no longer excel, for you went up onto your father’s bed, onto my couch and defiled it."
+  },
+  {
+    "v": 5,
+    "krv": "시므온과 레위는 형제요 그들의 칼은 폭력의 도구로다",
+    "easy": "“시므온과 레위는 형제다. 그들은 칼을 휘둘러 거친 일을 했다.",
+    "niv": "“Simeon and Levi are brothers— their swords are weapons of violence."
+  },
+  {
+    "v": 6,
+    "krv": "내 혼아 그들의 모의에 상관하지 말지어다 내 영광아 그들의 집회에 참여하지 말지어다 그들이 그들의 분노대로 사람을 죽이고 그들의 혈기대로 소의 발목 힘줄을 끊었음이로다",
+    "easy": "나는 그들이 하는 비밀스런 이야기에 끼지 않을 것이며, 그들과 만나 나쁜 일을 꾸미지 않을 것이다. 그들은 화가 난다고, 사람들을 죽였다. 그들은 장난삼아,소의 다리를 못 쓰게 만들었다.",
+    "niv": "Let me not enter their council, let me not join their assembly, for they have killed men in their anger and hamstrung oxen as they pleased."
+  },
+  {
+    "v": 7,
+    "krv": "그 노여움이 혹독하니 저주를 받을 것이요 분기가 맹렬하니 저주를 받을 것이라 내가 그들을 야곱 중에서 나누며 이스라엘 중에서 흩으리로다",
+    "easy": "노여움이 심하고 지나치게 잔인해서 그들에게 저주가 있을 것이다. 나는 그들을 야곱 지파 중에 나눌 것이다. 이스라엘 모든 지파 가운데 흩어 놓을 것이다.”",
+    "niv": "Cursed be their anger, so fierce, and their fury, so cruel! I will scatter them in Jacob and disperse them in Israel."
+  },
+  {
+    "v": 8,
+    "krv": "유다야 너는 네 형제의 찬송이 될지라 네 손이 네 원수의 목을 잡을 것이요 네 아버지의 아들들이 네 앞에 절하리로다",
+    "easy": "“유다야, 네 형제들이 너를 찬양할 것이다. 너는 원수들의 목을 움켜쥘 것이다. 네 형제들이 네 앞에 절을 할 것이다.",
+    "niv": "Judah, [Judah sounds like and may be derived from the Hebrew for praise.] your brothers will praise you your hand will be on the neck of your enemies your father’s sons will bow down to you."
+  },
+  {
+    "v": 9,
+    "krv": "유다는 사자 새끼로다 내 아들아 너는 움킨 것을 찢고 올라갔도다 그가 엎드리고 웅크림이 수사자 같고 암사자 같으니 누가 그를 범할 수 있으랴",
+    "easy": "유다는 사자 새끼와 같다. 내 아들아, 너는 먹이를 잡고 돌아오는구나. 내 아들은 마치 사자와 같이 웅크리기도 하고 몸을 펴기도 한다. 마치 암사자와 같으니,누가 그를 깨우겠는가?",
+    "niv": "You are a lion’s cub, Judah; you return from the prey, my son. Like a lion he crouches and lies down, like a lioness—who dares to rouse him?"
+  },
+  {
+    "v": 10,
+    "krv": "규가 유다를 떠나지 아니하며 통치자의 지팡이가 그 발 사이에서 떠나지 아니하기를 실로가 오시기까지 이르리니 그에게 모든 백성이 복종하리로다",
+    "easy": "유다에게서 왕이 끊이지 않을 것이고 유다에게서 다스리는 자가 끊임없이 나올 것이다. 유다는 참된 왕이 올 때까지 다스릴 것이다. 온 나라는 그에게 복종할 것이다.",
+    "niv": "The sceptre will not depart from Judah, nor the ruler’s staff from between his feet, until he comes to whom it belongs [Or until Shiloh comes or until he comes to whom tribute belongs] and the obedience of the nations is his."
+  },
+  {
+    "v": 11,
+    "krv": "그의 나귀를 포도나무에 매며 그의 암나귀 새끼를 아름다운 포도나무에 맬 것이며 또 그 옷을 포도주에 빨며 그의 복장을 포도즙에 빨리로다",
+    "easy": "유다는 나귀를 포도나무에 매며 나귀 새끼를 가장 좋은 가지에 맬 것이다. 유다는 포도주로 자기 옷을 씻을 것이며 겉옷을 붉은 포도주에 빨 것이다.",
+    "niv": "He will tether his donkey to a vine, his colt to the choicest branch; he will wash his garments in wine, his robes in the blood of grapes."
+  },
+  {
+    "v": 12,
+    "krv": "그의 눈은 포도주로 인하여 붉겠고 그의 이는 우유로 말미암아 희리로다",
+    "easy": "유다의 눈은 포도주보다 진하고 그의 이는 우유보다도 흴 것이다.”",
+    "niv": "His eyes will be darker than wine, his teeth whiter than milk. [Or will be dull from wine, his teeth white from milk]"
+  },
+  {
+    "v": 13,
+    "krv": "스불론은 해변에 거주하리니 그 곳은 배 매는 해변이라 그의 경계가 시돈까지리로다",
+    "easy": "“스불론은 바닷가에 살 것이다. 스불론의 바닷가는 배들이 닻을 내리는 항구가 될 것이며 그의 땅은 시돈까지 미칠 것이다.”",
+    "niv": "“Zebulun will live by the seashore and become a haven for ships; his border will extend toward Sidon."
+  },
+  {
+    "v": 14,
+    "krv": "잇사갈은 양의 우리 사이에 꿇어앉은 건장한 나귀로다",
+    "easy": "“잇사갈은 힘센 나귀와 같다.그는 짐을 싣고 웅크리고 있다.",
+    "niv": "Issachar is a scrawny [Or strong] donkey lying down between two saddlebags. [Or campfires]"
+  },
+  {
+    "v": 15,
+    "krv": "그는 쉴 곳을 보고 좋게 여기며 토지를 보고 아름답게 여기고 어깨를 내려 짐을 메고 압제 아래에서 섬기리로다",
+    "easy": "잇사갈은 쉴 곳을 만나면 좋아할 것이고 그런 땅을 만나면 기뻐할 것이다. 그는 자기 등을 들이밀어 짐을 싣고 노예가 될 것이다.”",
+    "niv": "When he sees how good is his resting place and how pleasant is his land, he will bend his shoulder to the burden and submit to forced labour."
+  },
+  {
+    "v": 16,
+    "krv": "단은 이스라엘의 한 지파 같이 그의 백성을 심판하리로다",
+    "easy": "“단은 이스라엘의 다른 지파들처럼 자기 백성을 다스릴 것이다.",
+    "niv": "Dan [Dan here means he provides justice.] will provide justice for his people as one of the tribes of Israel."
+  },
+  {
+    "v": 17,
+    "krv": "단은 길섶의 뱀이요 샛길의 독사로다 말굽을 물어서 그 탄 자를 뒤로 떨어지게 하리로다",
+    "easy": "단은 길가의 뱀과 같을 것이며 길가에 숨어 있는 독사와 같을 것이다. 그 뱀이 말의 다리를 물면 그 탄 사람이 뒤로 떨어질 것이다.”",
+    "niv": "Dan will be a serpent by the roadside, a viper along the path, that bites the horse’s heels so that its rider tumbles backwards."
+  },
+  {
+    "v": 18,
+    "krv": "여호와여 나는 주의 구원을 기다리나이다",
+    "easy": "“여호와여,저는 주의 구원을 기다립니다.”",
+    "niv": "I look for your deliverance, O LORD."
+  },
+  {
+    "v": 19,
+    "krv": "갓은 군대의 추격을 받으나 도리어 그 뒤를 추격하리로다",
+    "easy": "“도둑들이 갓을 공격할 것이다. 하지만 갓은 도둑들과 싸워 이겨 도망가게 할 것이다.”",
+    "niv": "Gad [Gad can mean attack and band of raiders.] will be attacked by a band of raiders, but he will attack them at their heels."
+  },
+  {
+    "v": 20,
+    "krv": "아셀에게서 나는 먹을 것은 기름진 것이라 그가 왕의 수라상을 차리리로다",
+    "easy": "“아셀의 땅에서는 좋은 식물이 많이 나올 것이며 그에게서 왕께 바칠 음식이 나올 것이다.”",
+    "niv": "“Asher’s food will be rich; he will provide delicacies fit for a king."
+  },
+  {
+    "v": 21,
+    "krv": "납달리는 놓인 암사슴이라 아름다운 소리를 발하는도다",
+    "easy": "“납달리는 사랑스런 새끼 사슴들을 품에 안은 뛰노는 암사슴이다.”",
+    "niv": "Naphtali is a doe set free that bears beautiful fawns. [Or free he utters beautiful words]"
+  },
+  {
+    "v": 22,
+    "krv": "요셉은 무성한 가지 곧 샘 곁의 무성한 가지라 그 가지가 담을 넘었도다",
+    "easy": "“요셉은 열매를 많이 맺는 포도나무와 같고,샘물 가에서 자라는 풍성한 포도덩굴과 같다. 요셉은 담 위에 가지가 무성한 포도나무와 같다.",
+    "niv": "Joseph is a fruitful vine, a fruitful vine near a spring, whose branches climb over a wall. [Or Joseph is a wild colt, a wild colt near a spring, a wild donkey on a terraced hill]"
+  },
+  {
+    "v": 23,
+    "krv": "활쏘는 자가 그를 학대하며 적개심을 가지고 그를 쏘았으나",
+    "easy": "사람들이 그를 화살로 맹렬히 공격하고, 무섭게 활을 쏘아댄다.",
+    "niv": "With bitterness archers attacked him; they shot at him with hostility."
+  },
+  {
+    "v": 24,
+    "krv": "요셉의 활은 도리어 굳세며 그의 팔은 힘이 있으니 이는 야곱의 전능자 이스라엘의 반석인 목자의 손을 힘입음이라",
+    "easy": "그러나 요셉의 활이 더 잘 맞고, 요셉의 팔이 더 힘세다. 요셉의 힘은 야곱의 전능하신 하나님에게서 오고, 그의 능력은 이스라엘의 바위이신 목자에게서 온다.",
+    "niv": "But his bow remained steady, his strong arms stayed [Or archers will attack...will shoot...will remain...will stay] supple, because of the hand of the Mighty One of Jacob, because of the Shepherd, the Rock of Israel,"
+  },
+  {
+    "v": 25,
+    "krv": "네 아버지의 하나님께로 말미암나니 그가 너를 도우실 것이요 전능자로 말미암나니 그가 네게 복을 주실 것이라 위로 하늘의 복과 아래로 깊은 샘의 복과 젖먹이는 복과 태의 복이리로다",
+    "easy": "네 아버지의 하나님께서 너를 도우시고,전능하신 하나님께서 너에게 복을 주신다. 하나님께서 하늘의 비로 너에게 복을 주시고,땅의 샘물로 너에게 복을 주신다. 네 아내들이 많은 아이들을 낳게 하심으로 너에게 복을 주시고, 네 짐승들이 많은 새끼들을 낳게 하심으로 너에게 복을 주신다.",
+    "niv": "because of your father’s God, who helps you, because of the Almighty, [Hebrew Shaddai] who blesses you with blessings of the heavens above, blessings of the deep that lies below, blessings of the breast and womb."
+  },
+  {
+    "v": 26,
+    "krv": "네 아버지의 축복이 내 선조의 축복보다 나아서 영원한 산이 한 없음 같이 이 축복이 요셉의 머리로 돌아오며 그 형제 중 뛰어난 자의 정수리로 돌아오리로다",
+    "easy": "네 아버지의 받은 복은 영원한 산들의 복보다 크고,변치 않는 언덕들의 복보다 크다. 이 복이 요셉의 머리 위에 내리기를.자기 형제들과 헤어졌던 자의 이마에 내리기를.”",
+    "niv": "Your father’s blessings are greater than the blessings of the ancient mountains, than [Or of my progenitors, as great as] the bounty of the age-old hills. Let all these rest on the head of Joseph, on the brow of the prince among [Or the one separated f"
+  },
+  {
+    "v": 27,
+    "krv": "베냐민은 물어뜯는 이리라 아침에는 빼앗은 것을 먹고 저녁에는 움킨 것을 나누리로다",
+    "easy": "“베냐민은 굶주린 늑대와 같다. 아침에는 사냥한 것을 먹으며 저녁에는 사로잡은 것을 찢는다.”",
+    "niv": "“Benjamin is a ravenous wolf; in the morning he devours the prey, in the evening he divides the plunder.”"
+  },
+  {
+    "v": 28,
+    "krv": "이들은 이스라엘의 열두 지파라 이와 같이 그들의 아버지가 그들에게 말하고 그들에게 축복하였으니 곧 그들 각 사람의 분량대로 축복하였더라",
+    "easy": "이들은 이스라엘의 열두 지파입니다. 그리고 이 말은 그들의 아버지가 그들에게 한 말입니다. 아버지는 모든 아들에게 알맞은 복을 빌어 주었습니다.",
+    "niv": "All these are the twelve tribes of Israel, and this is what their father said to them when he blessed them, giving each the blessing appropriate to him."
+  },
+  {
+    "v": 29,
+    "krv": "그가 그들에게 명하여 이르되 내가 내 조상들에게로 돌아가리니 나를 헷 사람 에브론의 밭에 있는 굴에 우리 선조와 함께 장사하라",
+    "easy": "그리고 나서 이스라엘이 아들들에게 당부를 했습니다. “나는 곧 죽을 것이다. 내가 죽으면 조상들이 계신 헷 사람 에브론의 밭에 있는 동굴에 나를 묻어 다오.",
+    "niv": "Then he gave them these instructions: “I am about to be gathered to my people. Bury me with my fathers in the cave in the field of Ephron the Hittite,"
+  },
+  {
+    "v": 30,
+    "krv": "이 굴은 가나안 땅 마므레 앞 막벨라 밭에 있는 것이라 아브라함이 헷 사람 에브론에게서 밭과 함께 사서 그의 매장지를 삼았으므로",
+    "easy": "그 동굴은 가나안 땅인 마므레 동쪽 막벨라 밭에 있다. 아브라함 할아버지께서 무덤으로 쓰시려고, 그 밭을 헷 사람 에브론에게서 산 것이다.",
+    "niv": "the cave in the field of Machpelah, near Mamre in Canaan, which Abraham bought as a burial place from Ephron the Hittite, along with the field."
+  },
+  {
+    "v": 31,
+    "krv": "아브라함과 그의 아내 사라가 거기 장사되었고 이삭과 그의 아내 리브가도 거기 장사되었으며 나도 레아를 그 곳에 장사하였노라",
+    "easy": "아브라함과 할머니 사라가 그 곳에 계시고 아버지 이삭과 내 어머니 리브가도 그 곳에 계신다. 내 아내 레아도 내가 그 곳에 묻었다.",
+    "niv": "There Abraham and his wife Sarah were buried, there Isaac and his wife Rebekah were buried, and there I buried Leah."
+  },
+  {
+    "v": 32,
+    "krv": "이 밭과 거기 있는 굴은 헷 사람에게서 산 것이니라",
+    "easy": "그 밭과 그 동굴은 헷 사람들에게서 산 것이다.”",
+    "niv": "The field and the cave in it were bought from the Hittites. [Or the sons of Heth]"
+  },
+  {
+    "v": 33,
+    "krv": "야곱이 아들에게 명하기를 마치고 그 발을 침상에 모으고 숨을 거두니 그의 백성에게로 돌아갔더라",
+    "easy": "야곱은 아들들에게 이 말을 하고 나서, 자리에 누웠습니다. 야곱은 다리를 침대 위에 올려 바로 누운 뒤, 마지막 숨을 거두고 조상들에게로 돌아갔습니다.",
+    "niv": "When Jacob had finished giving instructions to his sons, he drew his feet up into the bed, breathed his last and was gathered to his people."
+  }
+]
