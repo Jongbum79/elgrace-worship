@@ -2,6 +2,13 @@
 <html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Only redirect browser visits. Keep this document readable by the app's bulletin fetch
+    // and preserve existing links to individual hymn, scripture and news sections.
+    if (window.top === window && location.protocol === 'https:' && !location.hash) {
+      location.replace('./pwa/' + location.search);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>주은혜교회 주일 예배 주보 · 온라인 예배 안내</title>
   
