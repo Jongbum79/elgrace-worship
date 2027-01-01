@@ -1,0 +1,91 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="elgrace-app" content="worship"><meta name="viewport" content="width=device-width,initial-scale=1"><title>주은혜 성경 업데이트</title>
+<style>body{display:grid;place-items:center;height:95vh;background:#fcf8ef;color:#493922;font:16px system-ui}main{width:min(82vw,420px)}progress{width:100%;accent-color:#527051}button{color:white;background:#526745;border:none;padding:12px 20px;border-radius:18px;font:inherit}</style>
+<main><h2>주은혜 성경 1.0.3</h2><p id="msg">업데이트를 준비하고 있습니다.</p><progress max="100" value="0"></progress><p><button id="again" hidden>다시 시도</button> <button id="cancel" hidden>기존 버전으로 돌아가기</button></p></main>
+<script>
+(async()=>{
+const VERSION10='1.0.3';
+const TRUST10='MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEOCL8rotjc4pvQY/B0T9z/DgKLx1Ri3yRCYLrsNnLKKCaJppnwfCd9MlyQOTggwEpfiz8HeZPI+CMXgcFdOLmhQ==';
+const FEED10='https://jongbum79.github.io/elgrace-worship/app-updates/';
+const utf10=new TextEncoder();
+const from6410=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const more10=(a,b)=>{const aa=a.split('.').map(Number),bb=b.split('.').map(Number);for(let i=0;i<3;i++)if(aa[i]!==bb[i])return aa[i]>bb[i];return false};
+async function inspect10(envelope,bytes){
+ const {payload,signature}=envelope;
+ const key=await crypto.subtle.importKey('spki',from6410(TRUST10),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,from6410(signature),utf10.encode(payload)))throw Error('invalid');
+ const m=JSON.parse(payload);
+ if(m.app!=='elgrace-worship'||m.format!==1||!/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(m.version)||typeof m.notes!=='string'||m.notes.length>500||!Number.isSafeInteger(m.length)||m.length<=0||m.length>96*1024*1024||!/^[a-f0-9]{64}$/.test(m.sha256))throw Error('invalid');
+ if(bytes!==undefined){
+  if(bytes.byteLength!==m.length)throw Error('invalid');
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+  if(digest!==m.sha256)throw Error('invalid')
+ }
+ return m
+}
+let db10;
+function database10(){
+ if(!window.indexedDB||!window.crypto?.subtle)throw Error('storage');
+ return db10??=new Promise((resolve,reject)=>{
+ const r=indexedDB.open('elgrace-web-ota-1',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('builds');
+ r.onerror=r.onblocked=()=>reject(Error('storage'));r.onsuccess=()=>resolve(r.result)
+ })
+}
+async function storage10(k,v){
+ const db=await database10();
+ return new Promise((resolve,reject)=>{
+ const tx=db.transaction('builds',v===undefined?'readonly':'readwrite'),s=tx.objectStore('builds');
+ const req=v===undefined?s.get(k):v===null?s.delete(k):s.put(v,k);
+ tx.oncomplete=()=>resolve(req.result);tx.onabort=tx.onerror=()=>reject(Error('storage'))
+ })
+}
+async function download10(path,max,progress){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),progress?150000:12000);
+ try{
+ const res=await fetch(FEED10+path,{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+ if(!res.ok)throw Error(res.status===404?'missing':'network');
+ if(Number(res.headers.get('content-length'))>max)throw Error('invalid');
+ if(!res.body){const bytes=await res.arrayBuffer();if(bytes.byteLength>max)throw Error('invalid');return bytes}
+ const r=res.body.getReader(),out=new Uint8Array(max);let total=0;
+ while(true){let {done,value}=await r.read();if(done)break;
+ if(total+value.length>max){controller.abort();throw Error('invalid')}
+ out.set(value,total);total+=value.length;progress?.(total/max)
+ }
+ return total===max?out.buffer:out.buffer.slice(0,total)
+ }finally{clearTimeout(timer)}
+}
+
+const envelope={"payload":"{\"app\":\"elgrace-worship\",\"format\":1,\"version\":\"1.0.3\",\"notes\":\"성경 장 전환 개선 · 주보 수록곡 및 찬송가 번호 검색 · 역본 선택창 자동 닫기 및 불러오기 상태 표시. 온라인 쉬운성경 연결 개선은 APK 1.0.3 필요.\",\"length\":20553269,\"sha256\":\"0ced446625a424330a458694c7aad40f41389026af7e76da1b35219f96040dcb\"}","signature":"d/V9br34VrAeaWUIhvP8+3bymTFvnNkHRnrsVGLHz/8FSdO1eRpjdmkuQolKzOW/jauOW556dG4ZKSNOrt/qPQ=="},sizes=[690000,690000,690000,690000,690000,690000,690000,690000,690000,3650000,3650000,3650000,3393269],chunks=[],msg=document.getElementById('msg'),meter=document.querySelector('progress'),again=document.getElementById('again'),cancel=document.getElementById('cancel');
+const hand=window.__egLaunch10;
+async function install(){
+ again.hidden=true;
+ let running=true,next=0,total=0;
+ try{
+ const m=await inspect10(envelope);
+ const progress=()=>{meter.value=100*total/m.length;msg.textContent='본문과 악보 내려받는 중 · '+Math.floor(meter.value)+'%'};
+ progress();
+ async function worker(){
+ while(running&&next<sizes.length){
+ const i=next++,size=sizes[i];
+ if(!chunks[i])chunks[i]=await download10('v1.0.3/'+String(i).padStart(2,'0')+'.dat',size,()=>{});
+ if(!running)return;
+ total+=chunks[i].byteLength;progress()
+ }}
+ await Promise.all(Array.from({length:5},worker));
+ const bytes=await new Blob(chunks).arrayBuffer();
+ msg.textContent='파일 검증 중…';
+ await inspect10(envelope,bytes);
+ cancel.hidden=true;
+ await storage10('pending',{envelope,bytes});
+ location.reload()
+ }catch(e){running=false;chunks.length=0;msg.textContent='다운로드 또는 검증에 실패했습니다. 기존 버전은 유지됩니다.';again.hidden=false;cancel.hidden=false}
+}
+try{
+ const prev=await storage10('active');
+ await hand.ready(VERSION10);
+ await storage10('active',prev?.envelope?.payload===envelope.payload?null:(prev&&JSON.parse(prev.envelope.payload).version!==VERSION10?prev:null));
+ cancel.hidden=false;cancel.onclick=()=>location.reload();again.onclick=install;
+ await install()
+}catch{msg.textContent='기기 저장 공간을 확인해 주세요.'}
+})();
+</script></html>
