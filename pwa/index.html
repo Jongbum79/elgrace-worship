@@ -1,0 +1,186 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>주은혜 성경 · 찬송가</title>
+<link id="installInfo" rel="manifest" href="./manifest.webmanifest"><link id="touchIcon" rel="apple-touch-icon" href="./book192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="주은혜 성경"><meta name="theme-color" content="#faf5ec">
+<style>body{background:#faf5ec;color:#513827;display:grid;place-items:center;text-align:center;font:15px system-ui;margin:0;min-height:100vh;min-height:100dvh}main{max-width:85vw}h1{font:bold 27px serif}p{color:#786553;line-height:1.7}button{font:inherit;background:#536033;border:0;border-radius:16px;padding:12px 20px;color:white}</style></head>
+<body><main><img src="book192.png" alt="" width="86" height="86"><h1>주은혜 성경</h1><p id="status" role="status">저장된 말씀을 확인하고 있습니다.</p><button id="retry" hidden>다시 시도</button></main>
+<script>
+(async()=>{
+const TRUST10='MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEOCL8rotjc4pvQY/B0T9z/DgKLx1Ri3yRCYLrsNnLKKCaJppnwfCd9MlyQOTggwEpfiz8HeZPI+CMXgcFdOLmhQ==';
+const FEED10='https://jongbum79.github.io/elgrace-worship/app-updates/';
+const utf10=new TextEncoder();
+const from6410=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const more10=(a,b)=>{const aa=a.split('.').map(Number),bb=b.split('.').map(Number);for(let i=0;i<3;i++)if(aa[i]!==bb[i])return aa[i]>bb[i];return false};
+async function inspect10(envelope,bytes){
+ const {payload,signature}=envelope;
+ const key=await crypto.subtle.importKey('spki',from6410(TRUST10),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,from6410(signature),utf10.encode(payload)))throw Error('invalid');
+ const m=JSON.parse(payload);
+ if(m.app!=='elgrace-worship'||m.format!==1||!/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(m.version)||typeof m.notes!=='string'||m.notes.length>500||!Number.isSafeInteger(m.length)||m.length<=0||m.length>96*1024*1024||!/^[a-f0-9]{64}$/.test(m.sha256))throw Error('invalid');
+ if(bytes!==undefined){
+  if(bytes.byteLength!==m.length)throw Error('invalid');
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+  if(digest!==m.sha256)throw Error('invalid')
+ }
+ return m
+}
+let db10;
+function database10(){
+ if(!window.indexedDB||!window.crypto?.subtle)throw Error('storage');
+ return db10??=new Promise((resolve,reject)=>{
+ const r=indexedDB.open('elgrace-web-ota-1',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('builds');
+ r.onerror=r.onblocked=()=>reject(Error('storage'));r.onsuccess=()=>resolve(r.result)
+ })
+}
+async function storage10(k,v){
+ const db=await database10();
+ return new Promise((resolve,reject)=>{
+ const tx=db.transaction('builds',v===undefined?'readonly':'readwrite'),s=tx.objectStore('builds');
+ const req=v===undefined?s.get(k):v===null?s.delete(k):s.put(v,k);
+ tx.oncomplete=()=>resolve(req.result);tx.onabort=tx.onerror=()=>reject(Error('storage'))
+ })
+}
+async function download10(path,max,progress){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),progress?150000:12000);
+ try{
+ const res=await fetch(FEED10+path,{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+ if(!res.ok)throw Error(res.status===404?'missing':'network');
+ if(Number(res.headers.get('content-length'))>max)throw Error('invalid');
+ if(!res.body){const bytes=await res.arrayBuffer();if(bytes.byteLength>max)throw Error('invalid');return bytes}
+ const r=res.body.getReader(),out=new Uint8Array(max);let total=0;
+ while(true){let {done,value}=await r.read();if(done)break;
+ if(total+value.length>max){controller.abort();throw Error('invalid')}
+ out.set(value,total);total+=value.length;progress?.(total/max)
+ }
+ return total===max?out.buffer:out.buffer.slice(0,total)
+ }finally{clearTimeout(timer)}
+}
+
+// Browser implementation of the same asynchronous chapter contract as MainActivity.
+function webBridge(){
+ const digest='6de9c1d32a5d3a3bbf9d4441adcdc8cf6fcabd2e69cf19acc9e9e6a186e265e5';
+ const source='https://raw.githubusercontent.com/Newhyuck2/unitedbibles/1e05e1c0a12b78cca1daff9c7a1824f087a28319/data/search/GAE.json';
+ const codes='gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est job psa pro ecc sng isa jer lam ezk dan hos jol amo oba jnh mic nam hab zep hag zec mal mat mrk luk jhn act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev'.split(' ');
+ let ready,status='저장된 본문 확인 중…';
+ function note(s){
+  status=s;const p=document.getElementById('gaeStatus');if(p)p.textContent=s
+ }
+ async function parse(bytes){
+  if(bytes.byteLength!==4934446)throw Error('size');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+  if(hash!==digest)throw Error('digest');
+  const rows=JSON.parse(new TextDecoder().decode(bytes)),chapters=new Map();
+  for(const [b,c,v,t] of rows){
+   const key=b+':'+c;
+   if(!chapters.has(key))chapters.set(key,[]);
+   const ch=chapters.get(key);
+   if(ch[v-1]||!/[가-힣]/.test(t))throw Error('format');
+   ch[v-1]=t
+  }
+  if(rows.length!==31088||chapters.size!==1189)throw Error('incomplete');
+  return chapters
+ }
+ async function fetchBook(){
+  const key='gae-'+digest;
+  try{
+   const stored=await storage10(key);
+   if(stored){const ch=await parse(stored);note('66권 · 1,189장 저장 완료');return ch}
+  }catch{}
+  note('66권 내려받는 중 · 4.7 MB');
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),60000);
+  try{
+   const res=await fetch(source,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!res.ok)throw Error('network');
+   const bytes=await res.arrayBuffer(),ch=await parse(bytes);
+   try{await storage10(key,bytes);note('66권 · 1,189장 저장 완료')}
+   catch{note('저장 공간 부족 · 이번 실행 중에만 사용 가능')}
+   return ch
+  }finally{clearTimeout(timer)}
+ }
+ function load(){
+  return ready??=fetchBook().catch(e=>{ready=null;note('개역개정 자료를 불러오지 못했습니다. 다시 시도해 주세요.');throw e})
+ }
+ function lines(data,b,c,count){
+  const a=data.get(b+':'+c);
+  if(!a)return null;
+  const out=Array.from({length:count},(_,i)=>{
+   if(a[i])return a[i];
+   if(b===43&&c===24&&i===6)return '(없음)';
+   if(b===46&&c===13&&i===13)return '(이 역본은 13절까지입니다)';
+   let j=i-1;while(j>=0&&!a[j])j--;
+   return '('+(j+1)+'절에 포함)'
+  });
+  if(a.length>count)out[count-1]+='  '+a.slice(count).map((t,i)=>(count+i+1)+'절 '+t).join(' ');
+  return out
+ }
+ window.ElgraceScreen={
+  readChapter(ver,b,c,name,count,token){
+   load().then(data=>window.deliverChapter(token,lines(data,b,c,count)),()=>window.deliverChapter(token,null))
+  },
+  reader(_,b,c,v){
+   if(codes[b])window.open('https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book='+codes[b]+'&chap='+Number(c)+'&sec='+Number(v||1),'_blank','noopener,noreferrer')
+  }
+ };
+ return ()=>{
+  const credits=document.querySelector('#settings .credits');
+  if(credits){
+   credits.innerHTML=credits.innerHTML.replace('개역개정은 일부 내장 · 처음 읽을 때 인터넷 연결 필요','개역개정 · Newhyuck2/unitedbibles (GAE) 비공식 자료');
+   credits.insertAdjacentHTML('beforebegin','<section class="pref10"><div class="row10"><div><h3>개역개정 · 오프라인 본문</h3><p id="gaeStatus" role="status"></p></div><button class="check10" id="retryGae" hidden>다시 받기</button></div></section>');
+   const retry=document.getElementById('retryGae');
+   retry.onclick=()=>{retry.hidden=true;load().catch(()=>retry.hidden=false)};
+   note(status);retry.onclick();
+   if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)
+    credits.insertAdjacentHTML('beforebegin','<section class="pref10"><h3>홈 화면에 설치</h3><p>아이폰은 Safari의 공유 메뉴에서 ‘홈 화면에 추가’를 선택하고 ‘웹 앱으로 열기’를 켜세요. 안드로이드는 Chrome 메뉴에서 ‘홈 화면에 추가’를 선택하세요.</p></section>')
+  }
+  const restore=document.getElementById('restore10');if(restore)restore.hidden=true
+ }
+}
+
+const status=document.getElementById('status'),retry=document.getElementById('retry');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+retry.onclick=()=>location.reload();
+async function launch(rec,slot){
+ const m=await inspect10(rec.envelope,rec.bytes);
+ const html=new TextDecoder('utf-8',{fatal:true}).decode(rec.bytes);
+ if(!html.includes("const VERSION10='"+m.version+"';")||!html.includes('name="elgrace-app" content="worship"'))throw Error('invalid');
+ const full=html.includes('id="settings"');
+ const head=document.getElementById('installInfo').outerHTML+document.getElementById('touchIcon').outerHTML+'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="주은혜 성경">';
+ if(slot==='pending')await storage10('pending',null);
+ document.open();
+ const finish=full?webBridge():null;
+ let done=false;
+ const timer=setTimeout(async()=>{
+  if(done)return;
+  if(slot==='active')await storage10('active',null);
+  location.reload()
+ },20000);
+ window.__egLaunch10={base:m.version,async ready(version){
+  if(done||version!==m.version)return;
+  clearTimeout(timer);done=true;
+  if(!full)return;
+  if(slot!=='active')await storage10('active',rec);
+  finish();
+  if(slot==='pending')window.dispatchEvent(new Event('eg-applied'))
+ }};
+ document.write(html.replace('</head>',()=>head+'</head>'));
+ document.close()
+}
+async function start(){
+ for(const slot of ['pending','active']){
+  const rec=await storage10(slot);
+  if(!rec)continue;
+  try{await launch(rec,slot);return}catch(e){await storage10(slot,null)}
+ }
+ const envelope=JSON.parse(new TextDecoder().decode(await download10('stable.json',16384)));
+ const meta=await inspect10(envelope);
+ status.textContent='성경과 찬송가를 준비하고 있습니다.';
+ const bytes=await download10('v'+meta.version+'.bin',meta.length,()=>{});
+ await launch({envelope,bytes},'new')
+}
+try{await start()}catch(e){
+ status.textContent=e.message==='invalid'?'업데이트 파일을 확인할 수 없습니다.':e.message==='storage'||e.name==='QuotaExceededError'?'브라우저 저장 공간과 사이트 데이터 허용 설정을 확인해 주세요.':'처음 열 때 인터넷 연결과 기기 저장 공간이 필요합니다.';
+ retry.hidden=false
+}
+
+})();
+</script></body></html>

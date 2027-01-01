@@ -1,0 +1,4 @@
+{
+ "id":"./","start_url":"./","scope":"./","name":"주은혜 성경 · 찬송가 · 주보","short_name":"주은혜 성경","lang":"ko","display":"standalone","background_color":"#faf5ec","theme_color":"#faf5ec",
+ "icons":[{"src":"book192.png","sizes":"192x192","type":"image/png"},{"src":"book512.png","sizes":"512x512","type":"image/png"}]
+}
